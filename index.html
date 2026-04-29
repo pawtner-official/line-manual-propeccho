@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>LINE運用マニュアル｜オイスターバー バールバール プロペッチョ（BAR BAR PROPECHO）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #06C755;
+    --green-light: #e8f9ef;
+    --green-dark: #059144;
+    --text: #222222;
+    --text-sub: #666666;
+    --bg: #f7f8fa;
+    --white: #ffffff;
+    --border: #e0e0e0;
+    --radius: 16px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --orange: #ff6b35;
+    --orange-light: #fff3ee;
+    --blue: #0066cc;
+    --blue-light: #e8f0ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: 14px;
+  }
+
+  /* ヘッダー */
+  .header {
+    background: var(--green);
+    padding: 20px 20px 16px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(6,199,85,0.3);
+  }
+  .header-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .header-icon {
+    width: 36px; height: 36px;
+    background: white; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .header-title { font-size: 17px; font-weight: 700; }
+  .header-subtitle { font-size: 12px; opacity: 0.85; margin-left: 46px; }
+  .client-badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    color: white;
+    margin-top: 10px;
+    display: inline-block;
+  }
+
+  /* タブナビ */
+  .tab-nav {
+    display: flex;
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 85px;
+    z-index: 99;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 14px 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .tab-btn .tab-icon { font-size: 20px; }
+  .tab-btn.active { color: var(--green-dark); border-bottom-color: var(--green); font-weight: 700; }
+  .tab-btn:active { background: var(--green-light); }
+
+  /* タブコンテンツ */
+  .tab-content { display: none; padding: 20px 16px 48px; animation: fadeIn 0.2s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* セクション見出し */
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 24px 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid var(--green);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* 白カード */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ステップカード */
+  .step-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .step-num {
+    width: 30px; height: 30px;
+    background: var(--green); border-radius: 50%;
+    color: white; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body strong { font-size: 14px; font-weight: 700; display: block; margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+
+  /* 特典テーブル */
+  .tokuten-table { width: 100%; border-collapse: collapse; }
+  .tokuten-table th {
+    background: var(--green);
+    color: white;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .tokuten-table th:first-child { border-radius: 8px 0 0 0; width: 30%; }
+  .tokuten-table th:last-child { border-radius: 0 8px 0 0; }
+  .tokuten-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .tokuten-table tr:last-child td { border-bottom: none; }
+  .tokuten-table tr:nth-child(even) td { background: #fafafa; }
+
+  /* ランクバッジ */
+  .rank-daikichi { color: #cc8800; font-weight: 700; }
+  .rank-chukichi { color: #1a7a3c; font-weight: 700; }
+  .rank-syokichi { color: var(--blue); font-weight: 700; }
+  .rank-1 { color: #cc2200; font-weight: 700; }
+  .rank-2 { color: #cc6600; font-weight: 700; }
+  .rank-3 { color: #1a7a3c; font-weight: 700; }
+  .rank-sanka { color: var(--text-sub); font-weight: 700; }
+
+  /* 注意ボックス */
+  .notice-box {
+    background: var(--orange-light);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .notice-box strong { color: var(--orange); display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* ヒント */
+  .tip-box {
+    background: var(--blue-light);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--blue);
+  }
+
+  /* 声掛けスクリプト */
+  .script-box {
+    background: #f0fdf4;
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.9;
+    position: relative;
+  }
+  .script-label {
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    background: var(--green);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+
+  /* プレースホルダー */
+  .placeholder-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 2px dashed var(--border);
+  }
+  .placeholder-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+  .placeholder-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .placeholder-desc { font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+  .badge-preparing {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 12px;
+  }
+
+  /* 利用条件バー */
+  .condition-bar {
+    background: #fff8e1;
+    border-left: 4px solid #f5a623;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #7a5500;
+    line-height: 1.6;
+  }
+  .condition-bar strong { display: block; margin-bottom: 2px; }
+
+  /* フロー図 */
+  .flow-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+    scrollbar-width: none;
+  }
+  .flow-wrap::-webkit-scrollbar { display: none; }
+  .flow-step {
+    background: var(--green);
+    color: white;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+    flex-shrink: 0;
+    min-width: 58px;
+  }
+  .flow-step .flow-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+  .flow-arrow { color: var(--green); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+
+  /* パターンカード */
+  .pattern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+  .pattern-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 12px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--green);
+  }
+  .pattern-card.pattern-b { border-top-color: var(--blue); }
+  .pattern-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .pattern-card.pattern-b .pattern-label { color: var(--blue); }
+  .pattern-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; color: var(--text); }
+  .pattern-row { font-size: 12px; margin-bottom: 4px; line-height: 1.5; }
+  .pattern-row span { font-weight: 700; }
+
+  /* クーポン注意ステップ */
+  .coupon-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .coupon-step:last-child { border-bottom: none; padding-bottom: 0; }
+  .coupon-num {
+    width: 26px; height: 26px;
+    background: var(--text-sub);
+    border-radius: 50%;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .coupon-num.highlight { background: var(--orange); }
+  .coupon-text { font-size: 13px; line-height: 1.6; }
+  .coupon-text strong { color: var(--orange); }
+
+  /* 警告ボックス */
+  .alert-box {
+    background: #fff0eb;
+    border: 2px solid var(--orange);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0 0;
+  }
+  .alert-box .alert-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .alert-box p { font-size: 13px; line-height: 1.7; color: var(--text); }
+
+  /* 誕生日記念日シンプルカード */
+  .gift-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .gift-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .gift-label {
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 60px;
+    color: var(--text);
+  }
+  .gift-value { font-size: 13px; line-height: 1.6; color: var(--text); }
+
+  /* サポートバナー */
+  .support-banner {
+    background: #f0faf4;
+    border-bottom: 1px solid #c8ecd6;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: #4a7c5e;
+    line-height: 1.7;
+  }
+  .support-banner p + p { margin-top: 2px; }
+
+  /* フッター */
+  .manual-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 16px 20px 32px;
+    text-align: center;
+  }
+  .footer-label {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .footer-links a {
+    font-size: 12px;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .footer-links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header class="header">
+  <div class="header-top">
+    <div class="header-icon">💬</div>
+    <div class="header-title">LINE運用マニュアル</div>
+  </div>
+  <div class="header-subtitle">スタッフ向け かんたんガイド</div>
+  <div class="client-badge">📍 オイスターバー バールバール プロペッチョ（BAR BAR PROPECHO）</div>
+</header>
+
+<div class="support-banner">
+  <p>ご不明な点やご質問がございましたら、いつでもお気軽にご相談ください。</p>
+  <p>キャンペーンの告知配信など、追加のご依頼がございましたらお申し付けください。対応させていただきます。</p>
+</div>
+
+<!-- タブナビ -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('tab1', this)">
+    <span class="tab-icon">📱</span>LINEの<br>使い方
+  </button>
+  <button class="tab-btn" onclick="switchTab('tab2', this)">
+    <span class="tab-icon">💬</span>誘導・<br>声掛け
+  </button>
+  <button class="tab-btn" onclick="switchTab('tab3', this)">
+    <span class="tab-icon">⚙️</span>エルメ<br>管理画面
+  </button>
+</nav>
+
+<!-- ===== タブ1: LINEの使い方ガイド ===== -->
+<div id="tab1" class="tab-content active">
+
+  <!-- ① 全体の流れ -->
+  <div class="section-title">📋 友だち追加後の流れ</div>
+  <div class="card">
+    <div class="flow-wrap">
+      <div class="flow-step"><span class="flow-icon">👥</span>友だち<br>追加</div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><span class="flow-icon">💬</span>あいさつ<br>メッセージ</div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><span class="flow-icon">📝</span>アンケート<br>回答</div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><span class="flow-icon">🎯</span>おみくじ<br>を引く</div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><span class="flow-icon">🎰</span>ガチャ<br>を引く</div>
+    </div>
+  </div>
+
+  <!-- ② 友だち追加の2パターン -->
+  <div class="section-title">📲 友だち追加の2パターン</div>
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="pattern-label">パターン A</div>
+      <div class="pattern-title">来店時に<br>QRコードで追加</div>
+      <div class="pattern-row">🎯 おみくじ<br><span>その場で引ける</span></div>
+      <div class="pattern-row" style="margin-top:6px;">🎰 ガチャ<br><span>翌日以降に引ける</span></div>
+    </div>
+    <div class="pattern-card pattern-b">
+      <div class="pattern-label">パターン B</div>
+      <div class="pattern-title">Instagram等の<br>外部リンクから追加</div>
+      <div class="pattern-row">🎯 おみくじ<br><span>その場で引ける</span></div>
+      <div class="pattern-row" style="margin-top:6px;">🎰 ガチャ<br><span style="color:var(--blue)">当日から引ける</span></div>
+    </div>
+  </div>
+
+  <!-- おみくじ特典 -->
+  <div class="section-title">🎯 おみくじ特典</div>
+  <div class="card">
+    <table class="tokuten-table">
+      <tr><th>結果</th><th>特典内容</th></tr>
+      <tr>
+        <td><span class="rank-daikichi">🎊 大吉</span></td>
+        <td>お会計額１００％引き（上限３万円まで）</td>
+      </tr>
+      <tr>
+        <td><span class="rank-chukichi">✨ 中吉</span></td>
+        <td>１番人気メニュー！生牡蠣盛り合わせ６P　無料（次回来店時）</td>
+      </tr>
+      <tr>
+        <td><span class="rank-syokichi">🍀 小吉</span></td>
+        <td>乾杯ドリンク１杯無料（次回来店時）</td>
+      </tr>
+    </table>
+    <div class="condition-bar">
+      <strong>⚠️ 利用条件・有効期限</strong>
+      ランチ不可、他券併用不可　／　配布から30日以内
+    </div>
+  </div>
+
+  <!-- ガチャ特典 -->
+  <div class="section-title">🎰 ガチャ特典</div>
+  <div class="card">
+    <table class="tokuten-table">
+      <tr><th>等級</th><th>特典内容</th></tr>
+      <tr>
+        <td><span class="rank-1">🥇 1等</span></td>
+        <td>牡蠣盛り合わせ６Ｐ　無料</td>
+      </tr>
+      <tr>
+        <td><span class="rank-2">🥈 2等</span></td>
+        <td>生牡蠣１ｐ　プレゼント</td>
+      </tr>
+      <tr>
+        <td><span class="rank-3">🥉 3等</span></td>
+        <td>ランチ営業のトッピング　カキフライ無料</td>
+      </tr>
+      <tr>
+        <td><span class="rank-sanka">🎁 参加賞</span></td>
+        <td>ランチ営業のトッピング　海苔無料</td>
+      </tr>
+    </table>
+    <div class="condition-bar">
+      <strong>⚠️ 利用条件・有効期限</strong>
+      他券併用不可　／　配布から７日間以内
+    </div>
+  </div>
+
+  <!-- ③ クーポン使用時の注意 -->
+  <div class="section-title">⚠️ クーポン使用時の手順</div>
+
+  <div class="alert-box" style="margin-bottom:14px;">
+    <div class="alert-title">🚨 スタッフ必読</div>
+    <p>STEP1・STEP2の両方でお客様の画面を必ず目視確認してください。確認前にボタンを押させてしまうと、クーポンが消費されてしまいます。</p>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;border:2px solid var(--orange);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <div class="coupon-num highlight">1</div>
+      <div class="coupon-text"><strong>お客様がクーポン画面を提示★</strong></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;padding-left:40px;">内容を確認したら「クーポンを使用する」ボタンを押してもらう</p>
+    <img src="images/coupon_step1.png" alt="クーポン画面" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  </div>
+
+  <div class="card" style="margin-bottom:12px;border:2px solid var(--orange);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <div class="coupon-num highlight">2</div>
+      <div class="coupon-text"><strong>確認画面をスタッフが目視確認★</strong></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;padding-left:40px;">内容を確認してから「はい、使用済みにする」ボタンを押してもらう</p>
+    <img src="images/coupon_step2.png" alt="確認画面" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <div class="coupon-num" style="background:var(--green);">3</div>
+      <div class="coupon-text"><strong style="color:var(--green-dark)">この画面が出たら使用完了</strong></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;padding-left:40px;">「クーポンのご利用ありがとうございました」が表示されたらOK</p>
+    <img src="images/coupon_step3.png" alt="完了画面" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+  </div>
+
+  <!-- ④ 誕生日・記念日クーポン -->
+  <div class="section-title">🎂 誕生日・記念日クーポン</div>
+  <div class="card">
+    <div class="gift-row">
+      <div class="gift-label">🎂 誕生日</div>
+      <div class="gift-value">選べるギフト！ドルチェプレートＯＲ生牡蠣３Ｐ</div>
+    </div>
+    <div class="gift-row">
+      <div class="gift-label">💍 記念日</div>
+      <div class="gift-value">選べるギフト！ドルチェプレートＯＲ生牡蠣３Ｐ</div>
+    </div>
+    <div class="condition-bar" style="margin-top:12px;">
+      <strong>⚠️ 利用条件・有効期限</strong>
+      他券併用不可・配布から３０日以内
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== タブ2: LINEへの誘導・声掛け ===== -->
+<div id="tab2" class="tab-content">
+
+  <div class="section-title">💬 基本の声掛けスクリプト</div>
+
+  <div class="card" style="padding:12px;">
+    <img src="images/LINE_登録案内マニュアル.png" alt="LINE登録案内マニュアル" style="width:100%;border-radius:10px;display:block;">
+  </div>
+
+
+</div>
+
+<!-- ===== タブ3: エルメ管理画面の使い方 ===== -->
+<div id="tab3" class="tab-content">
+
+  <div class="section-title">📣 メッセージ配信（一斉配信）</div>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>左サイドメニューの「メッセージ」をクリック</strong>
+      <p>画面左の「メインサービス」の中にある「メッセージ」をクリックします。サブメニューが展開されます。</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>「メッセージ配信」をクリック</strong>
+      <p>展開されたメニューの中から「メッセージ配信」を選択します。配信一覧画面が開きます。</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding:10px;">
+    <img src="images/elme_delivery_list.png" alt="メッセージ配信一覧" style="width:100%;border-radius:8px;display:block;">
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>「＋新規作成」をタップ</strong>
+      <p>画面左上の緑のボタンをタップします。</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <strong>管理用タイトルを入力する</strong>
+      <p>お客様には見えない管理用の名前です。わかりやすい名前をつけましょう。<br>例：「4月キャンペーン告知」</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <strong>配信日時を設定する</strong>
+      <p>「配信予約」を選び、日付と時間を入力します。すぐ送る場合は「メッセージ登録後すぐに配信」を選択。</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding:10px;">
+    <img src="images/elme_delivery_new.png" alt="配信設定画面" style="width:100%;border-radius:8px;display:block;">
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <strong>「メッセージの登録に進む」をタップ</strong>
+      <p>タイトルを入力すると緑色になります。タップして次へ進みます。</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">7</div>
+    <div class="step-body">
+      <strong>「＋メッセージ追加」でメッセージを作成する</strong>
+      <p>テキスト・画像・クーポンなど送りたい内容を追加します。</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding:10px;">
+    <img src="images/elme_delivery_message.png" alt="メッセージ登録画面" style="width:100%;border-radius:8px;display:block;">
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">8</div>
+    <div class="step-body">
+      <strong>内容を確認して「配信する」をタップ</strong>
+      <p>プレビューで確認してから配信ボタンを押します。設定した日時に自動で送信されます。</p>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>⚠️ 注意</strong>
+    配信日時の5分前以降は内容の編集ができません。余裕をもって設定しましょう。
+  </div>
+
+  <div class="section-title" style="margin-top:32px;">💬 1対1チャットの返信手順</div>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>左メニューの「1:1チャット」を開く</strong>
+      <p>赤いバッジが表示されているときは未読メッセージがあります。</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>左列からお客様を選んでタップ</strong>
+      <p>中央にチャット履歴が表示されます。画面下の入力欄にメッセージを入力します。</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding:10px;">
+    <img src="images/elme_chat_reply.png" alt="チャット返信画面" style="width:100%;border-radius:8px;display:block;">
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>メッセージを入力して送信ボタン（緑の丸）をタップ</strong>
+      <p>お客様のLINEに直接届きます。丁寧な対応を心がけましょう。</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    💡 <strong>チャットのコツ</strong>：返信は24時間以内を目安に。長文よりも短く丁寧なメッセージが読まれやすいです。
+  </div>
+
+  <div class="manual-footer">
+    <p class="footer-label">より詳しい操作方法はこちら</p>
+    <ul class="footer-links">
+      <li><a href="https://lme.jp/manual/chat/" target="_blank" rel="noopener">1:1チャット操作マニュアル</a></li>
+      <li><a href="https://lme.jp/manual/message_delivery/" target="_blank" rel="noopener">メッセージ配信操作マニュアル</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
